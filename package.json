@@ -1,0 +1,22 @@
+{
+  "name": "bingo-desk",
+  "version": "0.1.0",
+  "private": true,
+  "description": "bingo-desk — Deterministic Agent Orchestration Engine (Tauri 2 + Vue 3 monorepo)",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.12.0",
+  "scripts": {
+    "dev": "pnpm --filter @bingo/desktop dev",
+    "build": "pnpm -r build",
+    "build:desktop": "pnpm --filter @bingo/desktop build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "clean": "pnpm -r clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3"
+  }
+}

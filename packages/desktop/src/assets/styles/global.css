@@ -1,0 +1,88 @@
+/**
+ * 全局样式
+ *
+ * - 重置浏览器默认样式
+ * - 设置根字体 + 颜色变量（亮/暗主题变量预留）
+ * - 滚动条样式
+ */
+
+:root {
+  --bingo-bg-base: #ffffff;
+  --bingo-bg-elevated: #fafafa;
+  --bingo-text-primary: #1f2328;
+  --bingo-text-secondary: #6e7681;
+  --bingo-border-color: #e5e7eb;
+  --bingo-accent: #18a058; /* Naive UI primary green */
+  --bingo-radius-sm: 4px;
+  --bingo-radius-md: 8px;
+  --bingo-radius-lg: 12px;
+  --bingo-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --bingo-shadow-md: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bingo-bg-base: #101014;
+    --bingo-bg-elevated: #18181c;
+    --bingo-text-primary: #e5e7eb;
+    --bingo-text-secondary: #9ca3af;
+    --bingo-border-color: #2d2d35;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--bingo-text-primary);
+  background-color: var(--bingo-bg-base);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden; /* Tauri 窗口自带滚动条 */
+}
+
+/* 滚动条 */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bingo-border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bingo-text-secondary);
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 路由切换动画 */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
